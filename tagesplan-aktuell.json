@@ -1,34 +1,5 @@
 {
-  "available": true,
-  "checkedAt": "2026-12-04T13:33:56.829005+00:00",
-  "url": "https://www.erzgebirgische.theater/user/aktuell1.pdf",
-  "dates": [
-    "2026-12-04",
-    "2026-12-05",
-    "2026-12-06",
-    "2026-12-07"
-  ],
-  "pagesByDate": {
-    "2026-12-04": 1,
-    "2026-12-05": 2,
-    "2026-12-06": 2,
-    "2026-12-07": 3
-  },
-  "candidates": [
-    {
-      "url": "https://www.erzgebirgische.theater/user/aktuell1.pdf",
-      "dates": [
-        "2026-12-04",
-        "2026-12-05",
-        "2026-12-06",
-        "2026-12-07"
-      ],
-      "pagesByDate": {
-        "2026-12-04": 1,
-        "2026-12-05": 2,
-        "2026-12-06": 2,
-        "2026-12-07": 3
-      }
-    }
-  ]
+  "available": false,
+  "checkedAt": "2026-12-04T21:37:48.208213+00:00",
+  "candidates": []
 }
