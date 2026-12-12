@@ -16,13 +16,14 @@ BASE='https://www.erzgebirgische.theater/user/'
 MONTHS={'januar':1,'februar':2,'marz':3,'märz':3,'april':4,'mai':5,'juni':6,'juli':7,'august':8,'september':9,'oktober':10,'november':11,'dezember':12}
 
 def fetch(url):
-    req=urllib.request.Request(url,headers={'User-Agent':'MeinOrchester-Tagesplan/1.0','Cache-Control':'no-cache'})
+    fresh=url+('&' if '?' in url else '?')+'mo_check='+str(int(datetime.now(timezone.utc).timestamp()))
+    req=urllib.request.Request(fresh,headers={'User-Agent':'MeinOrchester-Tagesplan/1.0','Cache-Control':'no-cache, no-store','Pragma':'no-cache'})
     with urllib.request.urlopen(req,timeout=25) as response:
         if not response.url.startswith(BASE): raise ValueError('Unexpected redirect')
         return response.read(15_000_001)
 
 def discover():
-    urls={BASE+f'aktuell{n}.pdf' for n in range(1,10)}
+    urls={BASE+f'aktuell{n}.pdf' for n in (1,2)}
     # Discover renamed PDFs when the theater exposes links on its staff page.
     for page in (BASE,BASE+'index.html'):
         try:
@@ -72,7 +73,9 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
         found=[x for x in pool.map(inspect,discover()) if x]
     chosen=select(found,today)
-    output={'available':bool(chosen),'checkedAt':datetime.now(timezone.utc).isoformat()}
+    if not chosen:
+        raise RuntimeError('No verified day plan; retaining last successful selection')
+    output={'available':True,'checkedAt':datetime.now(timezone.utc).isoformat()}
     if chosen: output.update(chosen)
     # Publish all verified alternatives for a manual fallback if the theater moves a file
     # between synchronization and the user's click.
