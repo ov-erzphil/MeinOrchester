@@ -249,44 +249,17 @@ async function openDayplan(){
   const dates=Array.isArray(plan.dates)?plan.dates:[];
   const page=plan.pagesByDate?.[today];
   if(Number.isInteger(page)&&page>0)url.hash='page='+page;
+  url.searchParams.set('v',String(checked||Date.now()));
   link.href=url.href;link.hidden=false;
-  // The theater may replace a PDF between the scheduled check and opening it.
-  // Keep the verified alternatives accessible without guessing which slot is current.
-  let alternatives=document.getElementById('dayplan-alternatives');
-  if(!alternatives){
-   alternatives=document.createElement('div');
-   alternatives.id='dayplan-alternatives';
-   link.insertAdjacentElement('afterend',alternatives);
-  }
-  alternatives.replaceChildren();
-  const verified=[...(Array.isArray(plan.candidates)?plan.candidates:[])];
-  for(let n=1;n<=3;n++){
-   const candidate='https://www.erzgebirgische.theater/user/aktuell'+n+'.pdf';
-   if(!verified.some(x=>x.url===candidate))verified.push({url:candidate});
-  }
-  if(verified.length>1){
-   const heading=document.createElement('p');
-   heading.textContent='Falls die PDF inzwischen verschoben wurde, weitere PDF-Varianten (Aktualität nicht bestätigt):';
-   alternatives.append(heading);
-   for(const item of verified){
-    try{
-     const other=new URL(item.url);
-     if(other.origin!==url.origin||!new RegExp('^/user/aktuell[1-9][.]pdf$','i').test(other.pathname)||other.href===new URL(plan.url).href)continue;
-     const a=document.createElement('a');
-     a.href=other.href;a.target='_blank';a.rel='noopener noreferrer';
-     a.textContent=other.pathname.split('/').pop();
-     a.style.cssText='display:inline-block;margin:4px;padding:9px;border:1px solid #bdcbd5;border-radius:6px';
-     alternatives.append(a);
-    }catch(e){}
-   }
-  }
   status.textContent=stale?'Letzter geprüfter Tagesplan – Aktualität nicht bestätigt.':dates.includes(today)?'Der aktuelle Tagesplan ist bereit.':'Der zuletzt verfügbare Tagesplan ist bereit.';
  }catch(error){
   status.textContent='Der Tagesplan ist gerade nicht automatisch abrufbar. Bitte erneut laden oder die Theaterseite öffnen.';
  }
 }
-function startDayplan(){
- return openDayplan();
+async function startDayplan(){
+ await openDayplan();
+ const link=document.getElementById('dayplan-download');
+ if(!link.hidden)window.location.assign(link.href);
 }
 window.addEventListener('message',event=>{
  if(event.origin===location.origin&&event.source===document.getElementById('app').contentWindow&&event.data==='mo-open-dayplan')startDayplan();
