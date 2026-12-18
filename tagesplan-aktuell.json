@@ -1,25 +1,33 @@
 {
   "available": true,
-  "checkedAt": "2026-12-18T08:44:46.498444+00:00",
-  "url": "https://www.erzgebirgische.theater/user/aktuell2.pdf",
+  "checkedAt": "2026-12-18T15:23:52.840794+00:00",
+  "url": "https://www.erzgebirgische.theater/user/aktuell1.pdf",
   "dates": [
-    "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21"
   ],
   "pagesByDate": {
-    "2026-12-17": 1,
-    "2026-12-18": 2
+    "2026-12-18": 1,
+    "2026-12-19": 2,
+    "2026-12-20": 2,
+    "2026-12-21": 3
   },
   "candidates": [
     {
-      "url": "https://www.erzgebirgische.theater/user/aktuell2.pdf",
+      "url": "https://www.erzgebirgische.theater/user/aktuell1.pdf",
       "dates": [
-        "2026-12-17",
-        "2026-12-18"
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-21"
       ],
       "pagesByDate": {
-        "2026-12-17": 1,
-        "2026-12-18": 2
+        "2026-12-18": 1,
+        "2026-12-19": 2,
+        "2026-12-20": 2,
+        "2026-12-21": 3
       }
     }
   ]
